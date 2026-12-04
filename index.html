@@ -9,6 +9,8 @@
 <meta property="og:description" content="Web sitesi, oyun ve uygulama yapımı. Projeleri incele, kendi projeni sipariş et.">
 <meta property="og:image" content="img/paris-kafe.webp">
 <meta name="theme-color" content="#f2f4f9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,7 +48,8 @@ a{color:inherit}
 .nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;max-width:1200px;padding:0 max(4vw,16px)}
 .nav .bar{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
 .logo{display:flex;align-items:center;gap:10px;font:700 21px Outfit,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
-.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#8fb2ec,#b9a6ea);color:#fff;font-size:15px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#2a5bd7}
+.logo b svg{width:68%;height:auto}
 .nav .links{display:flex;gap:4px}
 .nav .links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mut)}
 .nav .links a:hover{color:var(--ink);background:var(--glass)}
@@ -58,7 +61,7 @@ a{color:inherit}
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="nav">
   <div class="bar glass">
-    <a class="logo" href="#top" aria-label="macar"><b>m</b>macar</a>
+    <a class="logo" href="#top" aria-label="macar"><b><svg viewBox="0 12 100 76" aria-hidden="true"><path fill="#fff" d="M2 58C15 28 38 25 50 46 62 25 85 28 98 58 85 45 65 44 50 70 35 44 15 45 2 58z"/></svg></b>macar</a>
     <nav class="links"><a href="#projeler">Projeler</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a></nav>
     <a class="btn pri" href="#siparis">Sipariş ver</a>
   </div>
@@ -248,7 +251,7 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:24px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
-<footer><div class="wrap"><span>© <span id="yil">2026</span> macar</span><a href="#top">Yukarı çık ↑</a></div></footer>
+<footer><div class="wrap"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="26" height="20" viewBox="0 12 100 76" aria-hidden="true"><path fill="#2a5bd7" d="M2 58C15 28 38 25 50 46 62 25 85 28 98 58 85 45 65 44 50 70 35 44 15 45 2 58z"/></svg>© <span id="yil">2026</span> macar</span><a href="#top">Yukarı çık ↑</a></div></footer>
 
 <script>
 {
