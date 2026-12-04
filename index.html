@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Husecinamaca Yazılım</title>
+<meta name="description" content="Husecinamaca Yazılım — web sitesi, oyun ve uygulama yapımı. Projeleri incele, kendi projeni sipariş et.">
+<meta property="og:title" content="Husecinamaca Yazılım">
+<meta property="og:description" content="Web sitesi, oyun ve uygulama yapımı. Projeleri incele, kendi projeni sipariş et.">
+<meta property="og:image" content="img/paris-kafe.webp">
+<meta name="theme-color" content="#12141d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sade, şık, kendinden emin bir genç yazılımcı vitrini
+   IDEA: iPhone'un liquid glass arayüzü — gece arka planda süzülen renk ışıkları, üstünde buzlu cam paneller
+   PICTURE: hero'da yüzen cam kartlar içinde gerçek proje ekranları
+   COLOUR and TYPE: derin gece #07080f, buz beyazı cam, mavi-mor-turkuaz ışıklar; Outfit + Manrope
+   LAYOUT: cam menü, hero, filtreli proje ızgarası, hizmetler, sipariş formu, iletişim, alt bilgi */
+:root{color-scheme:dark;--bg:#12141d;--ink:#eef0f6;--mut:#a7acbd;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.16);--hi:rgba(255,255,255,.35);--acc:#a9cdf2;--acc2:#c4b8ea;--ok:#8fd9bb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid var(--line);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(255,255,255,.05),0 20px 50px -20px rgba(0,0,0,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);color:var(--ink);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:#eef1f7;color:#141623;border-color:transparent;box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(120px);opacity:.22;animation:drift 22s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:46vw;height:46vw;background:#6f8fd8;top:-12vw;left:-10vw}
+.orbs i:nth-child(2){width:38vw;height:38vw;background:#a594d8;top:20vh;right:-12vw;animation-delay:-6s}
+.orbs i:nth-child(3){width:34vw;height:34vw;background:#7fbfb4;bottom:-14vw;left:25vw;opacity:.16;animation-delay:-12s}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.12)}}
+.nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;max-width:1200px;padding:0 max(4vw,16px)}
+.nav .bar{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Outfit,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#cfe0f5,#d9d1f0);color:#0b0d18;font-size:15px}
+.nav .links{display:flex;gap:4px}
+.nav .links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mut)}
+.nav .links a:hover{color:var(--ink);background:var(--glass)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.nav .btn{white-space:nowrap}
+@media(max-width:760px){.nav .links{display:none}}
+@media(max-width:420px){.logo{font-size:15px;gap:8px}.nav .btn{padding:0 14px}}
+</style>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="nav">
+  <div class="bar glass">
+    <a class="logo" href="#top"><b>H</b>Husecinamaca Yazılım</a>
+    <nav class="links"><a href="#projeler">Projeler</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a></nav>
+    <a class="btn pri" href="#siparis">Sipariş ver</a>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(38px,5.6vw,66px)}
+.hero h1 span{background:linear-gradient(120deg,#f4f6fb 20%,#c6dbf2 60%,#d6cdef);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:20px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);background:var(--glass);border:1px solid var(--line)}
+.stage{position:relative;height:clamp(340px,40vw,470px)}
+.stage .card{position:absolute;border-radius:24px;padding:8px;overflow:hidden}
+.stage img{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px}
+.stage .c1{width:78%;aspect-ratio:16/10;left:0;top:8%;transform:rotate(-4deg);animation:float 7s ease-in-out infinite}
+.stage .c2{width:30%;aspect-ratio:9/19;right:2%;top:0;transform:rotate(5deg);animation:float 8s ease-in-out -2s infinite}
+.stage .c3{width:52%;aspect-ratio:16/10;left:22%;bottom:0;transform:rotate(2deg);animation:float 9s ease-in-out -4s infinite}
+@keyframes float{50%{translate:0 -10px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{height:min(80vw,420px)}}
+</style>
+<main id="top" class="wrap">
+<section class="hero">
+  <div>
+    <h1>Fikrini getir,<br><span>ben kodlayayım.</span></h1>
+    <p>Web siteleri, tarayıcıda oynanan oyunlar ve işletmelere özel programlar yapıyorum. Aşağıdaki projelerin hepsi çalışıyor, tıkla ve dene.</p>
+    <div class="cta">
+      <a class="btn pri" href="#siparis">Projeni sipariş et</a>
+      <a class="btn glass" href="#projeler">Projeleri gör</a>
+    </div>
+    <div class="chips"><span>Web siteleri</span><span>Oyunlar</span><span>Mobil uyumlu uygulamalar</span><span>İşletme programları</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="card glass c1"><img src="img/paris-kafe.webp" alt=""></div>
+    <div class="card glass c3"><img src="img/kurbagam.webp" alt=""></div>
+    <div class="card glass c2"><img src="img/fisci.webp" alt=""></div>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(40px,6vw,80px) 0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,4vw,44px)}
+.sec-h p{color:var(--mut);margin:8px 0 0;max-width:520px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px}
+@media(max-width:600px){.filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}
+.filters button{flex:none;white-space:nowrap;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--mut);font:600 14px Manrope,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:#eef1f7;color:#141623}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.pcard{display:flex;flex-direction:column;border-radius:26px;padding:10px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-6px)}
+.shot{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.ph{background:var(--g)}
+.cap{margin:10px 6px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13.5px;color:#c9cdda;line-height:1.5}
+.cap b{color:var(--ink);font-weight:700}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.feats span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--mut)}
+.shot.ph img{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:auto;height:150%;object-fit:cover;object-position:top;border-radius:22px 22px 0 0;box-shadow:0 0 0 6px #111,0 20px 40px rgba(0,0,0,.45)}
+.pbody{padding:16px 10px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pbody h3{font-size:21px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--glass2);color:var(--mut);white-space:nowrap}
+.pbody p{margin:0;color:var(--mut);font-size:15px}
+.open{margin-top:auto;padding-top:12px;font-weight:700;font-size:14px;color:var(--acc);display:flex;align-items:center;gap:6px}
+.pcard:hover .open{gap:10px}
+</style>
+<section id="projeler" class="sec">
+  <div class="sec-h">
+    <div><h2>Projelerim</h2><p>Hepsi tarayıcıda açılıyor, kurulum gerekmez. Telefonda, tablette ve bilgisayarda çalışır.</p></div>
+    <div class="filters glass" role="group" aria-label="Proje filtresi">
+      <button aria-pressed="true" data-f="hepsi">Hepsi</button><button aria-pressed="false" data-f="Oyun">Oyunlar</button><button aria-pressed="false" data-f="Uygulama">Uygulamalar</button><button aria-pressed="false" data-f="İşletme">İşletme</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.svc .glass{border-radius:24px;padding:26px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<section id="hizmetler" class="sec">
+  <div class="sec-h"><div><h2>Neler yapıyorum?</h2><p>Sıfırdan, sana özel. Yayına alma ve sonrasındaki bakım da bende.</p></div></div>
+  <div class="svc">
+    <div class="glass"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><h3>Web sitesi</h3><p>Kafe, dükkan, işletme ya da kişisel site. Menü, galeri, iletişim, harita; telefonda kusursuz görünür.</p></div>
+    <div class="glass"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 14h.01"/></svg></div><h3>Oyun</h3><p>Tarayıcıda oynanan 2D ve 3D oyunlar. Tek kişilik ya da arkadaşlarla online, lobi kodlu.</p></div>
+    <div class="glass"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Uygulama</h3><p>Telefona eklenebilen web uygulamaları. Takip, hesap, kayıt; internet olmadan da çalışabilir.</p></div>
+    <div class="glass"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></div><h3>İşletme programı</h3><p>Müşteri takibi, reçete, stok, abonelik yönetimi. İşine göre şekillenen sade programlar.</p></div>
+  </div>
+</section>
+
+<style>
+.order{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.order .side{border-radius:28px;padding:30px}
+.order .side h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.order .side p{color:var(--mut);margin:0 0 22px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:rgba(255,255,255,.12);border:1px solid var(--line);color:var(--ink)}
+.steps span{color:var(--mut);font-size:15px}.steps strong{color:var(--ink);display:block}
+form.glass{border-radius:28px;padding:30px;display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:7px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:16px Manrope,sans-serif}
+textarea{min-height:120px;resize:vertical}
+select option{background:#15172a}
+input::placeholder,textarea::placeholder{color:#7d8399}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types input{position:absolute;opacity:0;width:1px;height:1px}
+.types label{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-weight:600}
+.types input:checked+label{background:#eef1f7;color:#141623}
+.types input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.sendrow{display:flex;flex-wrap:wrap;gap:10px}
+.sendrow .btn{flex:1 1 200px}
+.wa{background:#8fd9b0;color:#0d2a1a;border-color:transparent}
+.note{font-size:13px;color:var(--mut);margin:0}
+.msg{display:none;font-size:14px;padding:12px 16px;border-radius:14px;background:rgba(94,230,176,.12);border:1px solid rgba(94,230,176,.35)}
+.msg.show{display:block}
+@media(max-width:860px){.order{grid-template-columns:1fr}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}form.glass,.order .side{padding:22px}}
+</style>
+<section id="siparis" class="sec">
+  <div class="order">
+    <div class="side glass">
+      <h2>Kodlama sipariş et</h2>
+      <p>Aklındaki projeyi kısaca anlat, sana en kısa sürede dönüş yapayım. Fiyat projeye göre konuşulur.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Anlat</strong>Formu doldur ya da direkt WhatsApp'tan yaz.</span></li>
+        <li><b>2</b><span><strong>Konuşalım</strong>İsteklerini netleştirip fiyat ve süreyi birlikte belirleyelim.</span></li>
+        <li><b>3</b><span><strong>İlk sürümü gör</strong>Erken bir sürümü sana gösteririm, beğenmediğin yeri değiştiririz.</span></li>
+        <li><b>4</b><span><strong>Yayında</strong>Projen kendi linkiyle yayına girer, bakımını da yaparım.</span></li>
+      </ol>
+    </div>
+    <form class="glass" id="form" novalidate>
+      <div class="row2">
+        <label>Adın<input id="f-ad" name="ad" autocomplete="name" placeholder="Adın soyadın" required></label>
+        <label>Telefonun<input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+      </div>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:8px">Ne yaptırmak istiyorsun?</div>
+        <div class="types">
+          <input type="radio" name="tur" id="t1" value="Web sitesi" checked><label for="t1">Web sitesi</label>
+          <input type="radio" name="tur" id="t2" value="Oyun"><label for="t2">Oyun</label>
+          <input type="radio" name="tur" id="t3" value="Uygulama"><label for="t3">Uygulama</label>
+          <input type="radio" name="tur" id="t4" value="İşletme programı"><label for="t4">İşletme programı</label>
+          <input type="radio" name="tur" id="t5" value="Diğer"><label for="t5">Diğer</label>
+        </div>
+      </div>
+      <label>Ne zamana lazım?
+        <select id="f-zaman"><option>Acelesi yok</option><option>1-2 hafta içinde</option><option>Bu hafta</option><option>Çok acil</option></select>
+      </label>
+      <label>Projeni anlat<textarea id="f-acik" placeholder="Örnek: Kafem için menülü, Instagram bağlantılı, haritalı bir site istiyorum."></textarea></label>
+      <div class="sendrow">
+        <button class="btn wa" type="submit" data-via="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.8 11.8 0 0 1-4.6-4.1c-.4-.6-1-1.7-1-3.1s.8-2.2 1-2.5a1.1 1.1 0 0 1 .8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6a8.3 8.3 0 0 0 1.6 2 7.6 7.6 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.4Z"/></svg>WhatsApp ile gönder</button>
+        <button class="btn glass" type="submit" data-via="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Mail ile gönder</button>
+      </div>
+      <p class="msg" id="msg"></p>
+      <p class="note">Gönder'e basınca mesajın hazır şekilde WhatsApp'ta ya da mail uygulamanda açılır, son olarak sen gönderirsin.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.cc{display:flex;align-items:center;gap:16px;border-radius:24px;padding:22px;text-decoration:none;transition:transform .2s}
+.cc:hover{transform:translateY(-4px)}
+.cc .ic{margin:0;flex:none}
+.cc small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.cc strong{font-size:16px;overflow-wrap:anywhere}
+</style>
+<section id="iletisim" class="sec">
+  <div class="sec-h"><div><h2>İletişim</h2><p>Arayabilir, WhatsApp'tan yazabilir ya da mail atabilirsin.</p></div></div>
+  <div class="contact">
+    <a class="cc glass" href="tel:+905323995920"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></div><div><small>Telefon</small><strong>0532 399 59 20</strong></div></a>
+    <a class="cc glass" href="https://wa.me/905323995920"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/></svg></div><div><small>WhatsApp</small><strong>Mesaj gönder</strong></div></a>
+    <a class="cc glass" href="mailto:huseyincinarmacar59@gmail.com"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><small>E-posta</small><strong>huseyincinarmacar59@gmail.com</strong></div></a>
+  </div>
+</section>
+</main>
+
+<style>
+footer{padding:30px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:24px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<footer><div class="wrap"><span>© <span id="yil">2026</span> Husecinamaca Yazılım</span><a href="#top">Yukarı çık ↑</a></div></footer>
+
+<script>
+{
+const BASE='https://huseyincinarmacar59-cell.github.io/';
+const P=[
+ {n:'Paris Kafe',t:'Oyun',img:'paris-kafe',u:'cafee-clobal/',cap:'<b>Ekranda:</b> Kendi tasarladığın karakterinle kafenin içindesin. Arkada menü tahtası, kahve makineleri ve vitrin var.',d:'3D kafe işletme oyunu. Karakterini oluştur, kahve hazırla, müşterilere yetiş ve kafeni büyüt. 2-3 arkadaşınla online aynı kafede çalışabilirsin.',f:['3D','Online 2-3 kişi','Telefon ve PC']},
+ {n:'Miyav Doku',t:'Oyun',img:'miyav-doku',u:'miyaw-/',cap:'<b>Ekranda:</b> Bir bulmaca bölümü. Renkli bölgelere kedileri yerleştiriyorsun, X ile kedi olamayacak yerleri işaretliyorsun.',d:'Kedili mantık bulmacası. Her renkli bölgeye, her satıra ve her sütuna tam bir kedi koymalısın; kediler birbirine değemez. Tahmin gerekmez, hepsi mantıkla çözülür.',f:['Yüzlerce bölüm','Reklamsız','İpucu sistemi'],ph:'linear-gradient(160deg,#f6dcc2,#e9b996)'},
+ {n:'Malkara Emlak',t:'Oyun',img:'malkara-emlak',u:'monopoly/',cap:'<b>Ekranda:</b> Oyun tahtası ve sıra sende ekranı. Zar atıyorsun, mülk alıp kira topluyorsun.',d:'Monopoly tarzı emlak oyunu, Malkara temalı. Arkadaşların kendi telefonlarından 4 haneli lobi koduyla katılır; internet yoksa tek telefonda elden ele de oynanır.',f:['2-6 kişi','Lobi kodu','İnternetsiz mod'],ph:'linear-gradient(160deg,#4f8a70,#25483a)'},
+ {n:'Gezgin Moda',t:'Oyun',img:'gezgin-moda',u:'inci/moda/',cap:'<b>Ekranda:</b> Türkiye haritası. Şehirlere uçuyor, işler yapıyor, dükkanlardan kıyafet alıyorsun.',d:'Moda ve gezi oyunu. Karakterini baştan tasarla, Türkiye haritasında şehir şehir gez, işler tamamlayıp altın kazan ve gardırobunu doldur.',f:['Karakter tasarımı','Harita','Günlük ödül']},
+ {n:'Kurbağam',t:'Oyun',img:'kurbagam',u:'inci/',cap:'<b>Ekranda:</b> Sanal kurbağan Bıdık göletin başında seni selamlıyor. Üstte açlık, mutluluk ve enerji barları var.',d:'3D sanal evcil hayvan, Tamagotchi gibi. Kurbağana isim ver; besle, yıka, uyut, giydir ve onunla oyun oyna. Bakmazsan acıkıp üzülüyor.',f:['3D','Çocuklar için','Mini oyunlar']},
+ {n:'Yeni Parti',t:'Oyun',img:'yeni-parti',u:'monopoly/siyaset/',cap:'<b>Ekranda:</b> Genel başkan kürsüde, halk karşısında. Üstte destek oranı, kasa ve birlik puanı görünüyor.',d:'Siyaset simülasyonu. Kendi partini kur, kürsüye çık ve kendi yazdığın konuşmalarla halkı ikna et. Söylediklerine göre hikâye değişir. Ülke ve kişiler hayalidir.',f:['Sonsuz hikâye','Yazarak oynanır','Telefon'],ph:'linear-gradient(160deg,#b86a6a,#5c2d36)'},
+ {n:'Fıskiye',t:'Oyun',img:'fiskiye',u:'miyaw-/fiskiye/',cap:'<b>Ekranda:</b> Bir bölümün içi. Çöp adam açıyı ve gücü ayarlayıp hedefe nişan alıyor.',d:'Fizik tabanlı komik nişan alma oyunu. Sürükleyerek açıyı ve basıncı ayarla, engellerin arasından hedefi tuttur. 30 bölüm, gittikçe zorlaşır.',f:['30 bölüm','Fizik','Tek parmakla'],ph:'linear-gradient(160deg,#5b6aa8,#262c52)'},
+ {n:'Fişçi',t:'Uygulama',img:'fisci',u:'fisci/',cap:'<b>Ekranda:</b> Ana sayfa. Bu ay kalan para, günlük harcama limiti, yaklaşan ödemeler ve son harcamalar.',d:'Harcama takip uygulaması. Fişin fotoğrafını çekince tutar, mağaza ve tarih otomatik kaydedilir. Aylık gelir-giderini, kira ve abonelik ödemelerini tek ekranda görürsün.',f:['Fiş tarama','Aylık rapor','İnternetsiz'],ph:'linear-gradient(160deg,#b9cdec,#7d9ad4)'},
+ {n:'Kepçe',t:'Uygulama',img:'kepce',u:'KEP-E/',cap:'<b>Ekranda:</b> Günlük takip ekranı. Kepçe karakteri seni karşılıyor, günlük kalori hedefin ve öğünlerin altta.',d:'Türk mutfağına özel kilo ve kalori takibi. Ne yediğini yaz ya da sesle söyle, Kepçe kalorisini hesaplasın. Hedefine göre kişisel plan çıkarır, su ve egzersizi de takip eder.',f:['Türk yemekleri','Sesle giriş','Kişisel plan'],ph:'linear-gradient(160deg,#f1cdb3,#dc977a)'},
+ {n:'MacarZeka',t:'İşletme',img:'macarzeka',u:'macarzeka/',cap:'<b>Ekranda:</b> Panel. Toplam müşteri, aylık satış, kalan alacak, son hareketler ve takip edilmesi gereken müşteriler.',d:'İşletmeler için müşteri ve veresiye takip programı. Kim ne aldı, kim ne kadar borçlu, hepsi tek panelde. "Bu ay kimler ödeme yapmadı?" diye sorunca cevap veriyor.',f:['Müşteri takibi','Akıllı arama','Yedekleme']},
+ {n:'Macar Reçete',t:'İşletme',img:'macar-recete',u:'macarzeka/recete/',cap:'<b>Ekranda:</b> Talimat yazma ekranı. Müşteri adı girilip kullanacağı ilaçlar seçiliyor, sonra talimat tek tıkla çıkıyor.',d:'Tarım ilaçları için kullanım talimatı hazırlama programı. Müşteriye özel ilaç listesi ve kullanım notları hazırlanır, geçmiş talimatlar otomatik saklanır.',f:['Hızlı talimat','Geçmiş kayıt','Klasöre kayıt']}
+];
+const grid=document.getElementById('grid');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const render=f=>{grid.innerHTML=P.filter(p=>f==='hepsi'||p.t===f).map(p=>`
+ <a class="pcard glass" href="${BASE+p.u}" target="_blank" rel="noopener">
+  <div class="shot${p.ph?' ph':''}"${p.ph?` style="--g:${p.ph}"`:''}><img src="img/${p.img}.webp" alt="${esc(p.n)} ekran görüntüsü" loading="lazy"></div>
+  <p class="cap">${p.cap}</p>
+  <div class="pbody"><div class="ptop"><h3>${esc(p.n)}</h3><span class="tag">${esc(p.t)}</span></div><p>${esc(p.d)}</p>
+  <div class="feats">${p.f.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <span class="open">${p.t==='Oyun'?'Oyna':'Aç'} <span aria-hidden="true">→</span></span></div></a>`).join('')};
+render('hepsi');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)}));
+
+const form=document.getElementById('form'),msg=document.getElementById('msg');
+let via='wa';
+form.querySelectorAll('[data-via]').forEach(b=>b.addEventListener('click',()=>{via=b.dataset.via}));
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const ad=document.getElementById('f-ad').value.trim(),tel=document.getElementById('f-tel').value.trim(),
+  tur=form.querySelector('[name=tur]:checked').value,zaman=document.getElementById('f-zaman').value,acik=document.getElementById('f-acik').value.trim();
+ if(!ad||!acik){msg.textContent='Adını ve projeni kısaca yazar mısın?';msg.classList.add('show');return}
+ const text=`Merhaba, Husecinamaca Yazılım sitesinden yazıyorum.\n\nAd: ${ad}${tel?`\nTelefon: ${tel}`:''}\nProje türü: ${tur}\nZaman: ${zaman}\n\n${acik}`;
+ const url=via==='wa'?`https://wa.me/905323995920?text=${encodeURIComponent(text)}`
+  :`mailto:huseyincinarmacar59@gmail.com?subject=${encodeURIComponent('Proje siparişi: '+tur)}&body=${encodeURIComponent(text)}`;
+ msg.innerHTML=`Mesajın hazır. Açılmadıysa <a href="${url}" target="_blank" rel="noopener">buraya dokun</a>.`;msg.classList.add('show');
+ try{window.open(url,'_blank')||(location.href=url)}catch(_){location.href=url}
+});
+document.getElementById('yil').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
