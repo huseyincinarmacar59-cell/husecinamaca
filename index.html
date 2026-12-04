@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Husecinamaca Yazılım</title>
-<meta name="description" content="Husecinamaca Yazılım — web sitesi, oyun ve uygulama yapımı. Projeleri incele, kendi projeni sipariş et.">
-<meta property="og:title" content="Husecinamaca Yazılım">
+<title>macar</title>
+<meta name="description" content="macar — web sitesi, oyun ve uygulama yapımı. Projeleri incele, kendi projeni sipariş et.">
+<meta property="og:title" content="macar">
 <meta property="og:description" content="Web sitesi, oyun ve uygulama yapımı. Projeleri incele, kendi projeni sipariş et.">
 <meta property="og:image" content="img/paris-kafe.webp">
 <meta name="theme-color" content="#f2f4f9">
@@ -45,7 +45,7 @@ a{color:inherit}
 @keyframes drift{to{transform:translate(6vw,4vh) scale(1.12)}}
 .nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;max-width:1200px;padding:0 max(4vw,16px)}
 .nav .bar{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
-.logo{display:flex;align-items:center;gap:10px;font:700 18px Outfit,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px Outfit,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#8fb2ec,#b9a6ea);color:#fff;font-size:15px}
 .nav .links{display:flex;gap:4px}
 .nav .links a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mut)}
@@ -58,7 +58,7 @@ a{color:inherit}
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="nav">
   <div class="bar glass">
-    <a class="logo" href="#top"><b>H</b>Husecinamaca Yazılım</a>
+    <a class="logo" href="#top" aria-label="macar"><b>m</b>macar</a>
     <nav class="links"><a href="#projeler">Projeler</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a></nav>
     <a class="btn pri" href="#siparis">Sipariş ver</a>
   </div>
@@ -248,7 +248,7 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:24px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
-<footer><div class="wrap"><span>© <span id="yil">2026</span> Husecinamaca Yazılım</span><a href="#top">Yukarı çık ↑</a></div></footer>
+<footer><div class="wrap"><span>© <span id="yil">2026</span> macar</span><a href="#top">Yukarı çık ↑</a></div></footer>
 
 <script>
 {
@@ -287,7 +287,7 @@ form.addEventListener('submit',e=>{
  const ad=document.getElementById('f-ad').value.trim(),tel=document.getElementById('f-tel').value.trim(),
   tur=form.querySelector('[name=tur]:checked').value,zaman=document.getElementById('f-zaman').value,acik=document.getElementById('f-acik').value.trim();
  if(!ad||!acik){msg.textContent='Adını ve projeni kısaca yazar mısın?';msg.classList.add('show');return}
- const text=`Merhaba, Husecinamaca Yazılım sitesinden yazıyorum.\n\nAd: ${ad}${tel?`\nTelefon: ${tel}`:''}\nProje türü: ${tur}\nZaman: ${zaman}\n\n${acik}`;
+ const text=`Merhaba, macar sitesinden yazıyorum.\n\nAd: ${ad}${tel?`\nTelefon: ${tel}`:''}\nProje türü: ${tur}\nZaman: ${zaman}\n\n${acik}`;
  const url=via==='wa'?`https://wa.me/905323995920?text=${encodeURIComponent(text)}`
   :`mailto:huseyincinarmacar59@gmail.com?subject=${encodeURIComponent('Proje siparişi: '+tur)}&body=${encodeURIComponent(text)}`;
  msg.innerHTML=`Mesajın hazır. Açılmadıysa <a href="${url}" target="_blank" rel="noopener">buraya dokun</a>.`;msg.classList.add('show');
