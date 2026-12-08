@@ -45,7 +45,7 @@ a{color:inherit}
 .orbs i:nth-child(2){width:38vw;height:38vw;background:#d4c6f3;top:20vh;right:-12vw;animation-delay:-6s}
 .orbs i:nth-child(3){width:34vw;height:34vw;background:#b3e3d8;bottom:-14vw;left:25vw;opacity:.55;animation-delay:-12s}
 @keyframes drift{to{transform:translate(6vw,4vh) scale(1.12)}}
-.nav{position:sticky;top:14px;z-index:20;margin:14px auto 0;max-width:1200px;padding:0 max(4vw,16px)}
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;margin:0 auto;max-width:1200px;padding:0 max(4vw,16px)}
 .nav .bar{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px}
 .logo{display:flex;align-items:center;gap:10px;font:700 21px Outfit,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#15171f}
@@ -67,40 +67,66 @@ a{color:inherit}
   </div>
 </header>
 
+<div id="smooth-wrapper"><div id="smooth-content">
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px)}
-.hero h1{font-size:clamp(38px,5.6vw,66px)}
-.hero h1 span{background:linear-gradient(120deg,#2b4f94 10%,#4f78c9 55%,#8a6fd0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:20px 0 30px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.chips span{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);background:var(--glass);border:1px solid var(--line)}
-.stage{position:relative;height:clamp(340px,40vw,470px)}
-.stage .card{position:absolute;border-radius:24px;padding:8px;overflow:hidden}
-.stage img{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px}
-.stage .c1{width:78%;aspect-ratio:16/10;left:0;top:8%;transform:rotate(-4deg);animation:float 7s ease-in-out infinite}
-.stage .c2{width:30%;aspect-ratio:9/19;right:2%;top:0;transform:rotate(5deg);animation:float 8s ease-in-out -2s infinite}
-.stage .c3{width:52%;aspect-ratio:16/10;left:22%;bottom:0;transform:rotate(2deg);animation:float 9s ease-in-out -4s infinite}
-@keyframes float{50%{translate:0 -10px}}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{height:min(80vw,420px)}}
+.intro{position:relative;height:100vh;height:100svh;overflow:hidden}
+.istage{position:absolute;inset:0;display:grid;place-items:center}
+.sun{position:absolute;width:min(60vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6e6 0%,#ffe3c7 35%,rgba(255,227,199,0) 70%);top:12%;left:50%;translate:-50% 0;opacity:.9}
+.sea{position:absolute;left:-10%;right:-10%;bottom:-2px;height:34vh;pointer-events:none}
+.sea svg{position:absolute;bottom:0;left:0;width:120%;height:100%}
+.bird{position:absolute;left:50%;top:50%;width:clamp(90px,13vw,170px);margin:calc(clamp(90px,13vw,170px)*-.38) 0 0 calc(clamp(90px,13vw,170px)*-.5);z-index:3;will-change:transform}
+.bird svg{display:block;width:100%;overflow:visible}
+.bird g{transform-origin:50% 62%;animation:flap .42s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.72)}}
+.ttl{position:relative;z-index:2;text-align:center;margin-top:12vh}
+.big{font:800 clamp(84px,21vw,300px)/.9 Outfit,sans-serif;letter-spacing:-.055em;margin:0;color:#15171f}
+.big .ch{display:inline-block}
+.mask{overflow:hidden;display:inline-block;padding:0 .04em .06em}
+.tag1{font:700 clamp(26px,4.4vw,56px)/1.08 Outfit,sans-serif;letter-spacing:-.02em;margin:18px 0 0}
+.tag1 .w{display:inline-block}
+.tag1 .acc{color:#3b6ef0}
+.isub{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.isub span{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut);background:var(--glass);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(10px)}
+.icta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.fcards{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fc{position:absolute;border-radius:22px;padding:7px;overflow:hidden}
+.fc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:16px}
+.fc.a{width:clamp(200px,26vw,380px);aspect-ratio:16/10;left:4vw;top:22vh}
+.fc.b{width:clamp(110px,11vw,170px);aspect-ratio:9/19;right:6vw;top:16vh}
+.fc.c{width:clamp(190px,22vw,330px);aspect-ratio:16/10;right:9vw;bottom:9vh}
+.fc.d{width:clamp(100px,9vw,150px);aspect-ratio:9/19;left:10vw;bottom:6vh}
+.hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:4;font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint i{width:22px;height:34px;border:2px solid currentColor;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:currentColor;animation:wheel 1.4s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+@media(max-width:700px){.fc.a{left:-12vw;top:14vh}.fc.c{right:-14vw;bottom:14vh}.fc.b{right:-4vw;top:10vh}.fc.d{left:-2vw;bottom:4vh}.ttl{margin-top:6vh;padding:0 16px}}
+.no-anim .fc,.no-anim .isub,.no-anim .icta{opacity:1!important}
 </style>
-<main id="top" class="wrap">
-<section class="hero">
-  <div>
-    <h1>Fikrini getir,<br><span>ben kodlayayım.</span></h1>
-    <p>Web siteleri, tarayıcıda oynanan oyunlar ve işletmelere özel programlar yapıyorum. Aşağıdaki projelerin hepsi çalışıyor, tıkla ve dene.</p>
-    <div class="cta">
-      <a class="btn pri" href="#siparis">Projeni sipariş et</a>
-      <a class="btn glass" href="#projeler">Projeleri gör</a>
+<section class="intro" id="top" aria-label="macar">
+  <div class="istage">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="fcards" aria-hidden="true">
+      <div class="fc glass a"><img src="img/paris-kafe.webp" alt=""></div>
+      <div class="fc glass b"><img src="img/fisci.webp" alt=""></div>
+      <div class="fc glass c"><img src="img/kurbagam.webp" alt=""></div>
+      <div class="fc glass d"><img src="img/malkara-emlak.webp" alt=""></div>
     </div>
-    <div class="chips"><span>Web siteleri</span><span>Oyunlar</span><span>Mobil uyumlu uygulamalar</span><span>İşletme programları</span></div>
-  </div>
-  <div class="stage" aria-hidden="true">
-    <div class="card glass c1"><img src="img/paris-kafe.webp" alt=""></div>
-    <div class="card glass c3"><img src="img/kurbagam.webp" alt=""></div>
-    <div class="card glass c2"><img src="img/fisci.webp" alt=""></div>
+    <div class="bird" aria-hidden="true"><svg viewBox="0 12 100 76"><g><path fill="#3b6ef0" d="M2 58C15 28 38 25 50 46 62 25 85 28 98 58 85 45 65 44 50 70 35 44 15 45 2 58z"/></g></svg></div>
+    <div class="ttl">
+      <h1 class="big" aria-label="macar"><span class="mask"><span class="ch">m</span><span class="ch">a</span><span class="ch">c</span><span class="ch">a</span><span class="ch">r</span></span></h1>
+      <p class="tag1"><span class="mask"><span class="w">Fikrini</span></span> <span class="mask"><span class="w">getir,</span></span> <span class="mask"><span class="w acc">ben</span></span> <span class="mask"><span class="w acc">kodlayayım.</span></span></p>
+      <div class="isub"><span>Web siteleri</span><span>Oyunlar</span><span>Uygulamalar</span><span>İşletme programları</span></div>
+      <div class="icta"><a class="btn pri" href="#siparis">Projeni sipariş et</a><a class="btn glass" href="#projeler">Projeleri gör</a></div>
+    </div>
+    <div class="sea" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <path class="wv w1" fill="#cfe0f7" d="M0 120 Q150 90 300 120 T600 120 T900 120 T1200 120 T1500 120 V300 H0Z"/>
+      <path class="wv w2" fill="#b4ccf0" d="M0 170 Q150 145 300 170 T600 170 T900 170 T1200 170 T1500 170 V300 H0Z"/>
+      <path class="wv w3" fill="#93b3ea" d="M0 225 Q150 205 300 225 T600 225 T900 225 T1200 225 T1500 225 V300 H0Z"/>
+    </svg></div>
+    <div class="hint" aria-hidden="true"><i></i>Kaydır</div>
   </div>
 </section>
+<main class="wrap">
 
 <style>
 .sec{padding:clamp(40px,6vw,80px) 0}
@@ -129,6 +155,11 @@ a{color:inherit}
 .pbody p{margin:0;color:var(--mut);font-size:15px}
 .open{margin-top:auto;padding-top:12px;font-weight:700;font-size:14px;color:var(--acc);display:flex;align-items:center;gap:6px}
 .pcard:hover .open{gap:10px}
+.grid.h{display:flex;gap:22px;width:max-content;will-change:transform}
+.grid.h .pcard{width:380px;flex:none}
+.hbar{height:4px;border-radius:4px;background:rgba(28,32,48,.08);margin-top:26px;overflow:hidden;display:none}
+.hbar i{display:block;height:100%;width:100%;background:#3b6ef0;transform-origin:left;transform:scaleX(0)}
+.hmode .hbar{display:block}
 </style>
 <section id="projeler" class="sec">
   <div class="sec-h">
@@ -138,6 +169,7 @@ a{color:inherit}
     </div>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="hbar" aria-hidden="true"><i></i></div>
 </section>
 
 <style>
@@ -252,6 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
 <footer><div class="wrap"><span style="display:inline-flex;align-items:center;gap:10px"><svg width="26" height="20" viewBox="0 12 100 76" aria-hidden="true"><path fill="#3b6ef0" d="M2 58C15 28 38 25 50 46 62 25 85 28 98 58 85 45 65 44 50 70 35 44 15 45 2 58z"/></svg>© <span id="yil">2026</span> macar</span><a href="#top">Yukarı çık ↑</a></div></footer>
+</div></div>
 
 <script>
 {
@@ -297,6 +330,78 @@ form.addEventListener('submit',e=>{
  try{window.open(url,'_blank')||(location.href=url)}catch(_){location.href=url}
 });
 document.getElementById('yil').textContent=new Date().getFullYear();
+}
+</script>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/ScrollSmoother.min.js"></script>
+<script src="js/SplitText.min.js"></script>
+<script src="js/MotionPathPlugin.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.gsap||reduce){document.documentElement.classList.add('no-anim')}
+else{
+gsap.registerPlugin(ScrollTrigger,ScrollSmoother,SplitText,MotionPathPlugin);
+const fine=matchMedia('(pointer:fine)').matches;
+const smoother=fine?ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:1.1,effects:false}):null;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');const t=id==='#top'?document.body:document.querySelector(id);if(!t)return;
+  e.preventDefault();
+  if(smoother)smoother.scrollTo(id==='#top'?0:t,true,'top 90px');else window.scrollTo({top:id==='#top'?0:t.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}));
+
+/* --- açılış: martı uçarak gelir, harfler yükselir --- */
+const bird=document.querySelector('.bird'),chs=gsap.utils.toArray('.big .ch'),ws=gsap.utils.toArray('.tag1 .w');
+gsap.set(ws,{yPercent:110});gsap.set('.isub,.icta',{opacity:0,y:20});gsap.set('.fc',{opacity:0,y:'40vh',rotate:i=>[-8,7,-5,9][i]});
+const vw=innerWidth,vh=innerHeight;
+gsap.set(bird,{x:-vw*.7,y:vh*.05,scale:.35,rotate:-12});
+const intro=gsap.timeline({defaults:{ease:'power3.out'}});
+intro.to(bird,{duration:2.2,ease:'power2.inOut',motionPath:{path:[{x:-vw*.3,y:-vh*.32},{x:vw*.05,y:-vh*.3},{x:0,y:-vh*.24}],curviness:1.4},scale:1,rotate:0})
+ .from(chs,{yPercent:120,duration:1,stagger:.07},'-=1.3')
+ .from('.sun',{scale:.6,opacity:0,duration:2},0)
+ .from('.wv',{yPercent:30,duration:1.6,stagger:.12},0);
+
+/* --- kaydırınca: martı kameraya doğru uçup geçer, slogan ve kartlar gelir --- */
+const st=gsap.timeline({scrollTrigger:{trigger:'.intro',start:'top top',end:'+=220%',scrub:1,pin:true,anticipatePin:1}});
+st.to('.bird svg',{motionPath:{path:[{x:vw*.12,y:-vh*.06},{x:vw*.32,y:vh*.12},{x:vw*.55,y:vh*.44}],curviness:1.2},scale:5,rotate:18,opacity:0,ease:'power2.in',duration:1.2},0)
+  .to('.hint',{opacity:0,duration:.3},0)
+  .to('.big',{scale:.6,yPercent:-18,duration:1},0.2)
+  .to(ws,{yPercent:0,stagger:.12,duration:.6,ease:'power3.out'},0.6)
+  .to('.fc',{opacity:1,y:0,rotate:i=>[-6,5,-3,7][i],stagger:.12,duration:1,ease:'power3.out'},1.0)
+  .to('.isub',{opacity:1,y:0,duration:.5},1.5)
+  .to('.icta',{opacity:1,y:0,duration:.5},1.7)
+  .to('.sun',{yPercent:40,duration:2.2,ease:'none'},0)
+  .to('.w1',{x:-120,duration:2.2,ease:'none'},0).to('.w2',{x:-220,duration:2.2,ease:'none'},0).to('.w3',{x:-360,duration:2.2,ease:'none'},0)
+  .to({},{duration:.4});
+
+/* --- bölüm başlıkları harf harf --- */
+document.querySelectorAll('.sec-h h2,.order .side h2').forEach(h=>{
+  const sp=new SplitText(h,{type:'chars,words',mask:'words'});
+  gsap.from(sp.chars,{yPercent:110,stagger:.025,duration:.7,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%'}});
+});
+/* --- kartlar sırayla gelir --- */
+gsap.set('.svc .glass,.cc,.order .side,form.glass',{opacity:0,y:50});
+ScrollTrigger.batch('.svc .glass,.cc,.order .side,form.glass',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,stagger:.1,duration:.8,ease:'power3.out',overwrite:true})});
+
+/* --- projeler: masaüstünde yatay kayar --- */
+const grid=document.getElementById('grid'),sec=document.getElementById('projeler'),bar=document.querySelector('.hbar i');
+let hst=null;
+const setupH=()=>{
+  if(hst){hst.scrollTrigger.kill();hst.kill();hst=null;gsap.set(grid,{x:0})}
+  if(innerWidth<1000){grid.classList.remove('h');sec.classList.remove('hmode');
+    gsap.utils.toArray('#grid .pcard').forEach(c=>gsap.from(c,{opacity:0,y:50,duration:.7,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 90%'}}));
+    ScrollTrigger.refresh();return}
+  grid.classList.add('h');sec.classList.add('hmode');
+  const dist=()=>Math.max(0,grid.scrollWidth-sec.clientWidth);
+  hst=gsap.to(grid,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sec,start:'top 70px',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>gsap.set(bar,{scaleX:s.progress})}});
+  ScrollTrigger.refresh();
+};
+setupH();
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(setupH)));
+let rw=innerWidth;addEventListener('resize',()=>{if((rw<1000)!==(innerWidth<1000)){rw=innerWidth;setupH()}});
+addEventListener('load',()=>ScrollTrigger.refresh());
+}
 }
 </script>
 </body>
